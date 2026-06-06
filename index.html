@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empório da Vila | Mercado & Padaria</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Paleta de Cores Oficial Premium */
+        :root {
+            --mostarda: #D49B00;
+            --mostarda-claro: #FFB800;
+            --marrom-profundo: #160E08;
+            --marrom-medio: #2C1E13;
+            --marrom-suave: #4A3525;
+            --creme-fundo: #FDFBF7;
+            --creme-card: #FFFFFF;
+            --texto-escuro: #261C14;
+            --texto-claro: #F5EBE0;
+            --instagram-cor: #E1306C;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: var(--creme-fundo);
+            color: var(--texto-escuro);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Cabeçalho Flutuante com Efeito Blur (Vidro Fosco) */
+        header {
+            background-color: rgba(22, 14, 8, 0.92);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--mostarda);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-logo {
+            height: 55px;
+            width: auto;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .header-brand:hover .header-logo {
+            transform: scale(1.05) rotate(-2deg);
+        }
+
+        .header-title {
+            color: var(--mostarda);
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        header nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        header nav a {
+            color: #FDFBF7;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            position: relative;
+            padding: 4px 0;
+            transition: color 0.3s;
+        }
+
+        header nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background-color: var(--mostarda);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        header nav a:hover {
+            color: var(--mostarda);
+        }
+
+        header nav a:hover::after {
+            width: 100%;
+        }
+
+        .nav-instagram {
+            background: linear-gradient(45deg, #F09433, #E1306C, #BC1888);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(225, 48, 108, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+        }
+
+        .nav-instagram::after { display: none !important; }
+
+        .nav-instagram:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 20px rgba(225, 48, 108, 0.5);
+            color: #fff !important;
+        }
+
+        /* CARROSSEL PREMIUM DINÂMICO */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 480px;
+            overflow: hidden;
+            background-color: var(--marrom-profundo);
+        }
+
+        .carousel-link {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transform: scale(1.03);
+            transition: opacity 1s ease-in-out, transform 1.2s ease-in-out;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            z-index: 2;
+            transform: scale(1);
+        }
+
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(22, 14, 8, 0.6);
+            color: #fff;
+            font-size: 20px;
+            width: 50px;
+            height: 50px;
+            border: 1px solid rgba(255,255,255,0.1);
+            cursor: pointer;
+            z-index: 10;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-arrow:hover {
+            background-color: var(--mostarda);
+            color: var(--marrom-profundo);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .arrow-left { left: 30px; }
+        .arrow-right { right: 30px; }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 30px;
+            height: 4px;
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .dot.active {
+            background-color: var(--mostarda);
+            width: 50px;
+        }
+
+        /* Seções e Containers */
+        .container {
+            max-width: 1100px;
+            margin: 80px auto;
+            padding: 0 25px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: var(--marrom-medio);
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 800;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--mostarda);
+            margin: 12px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Grid de Setores */
+        .setores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .setor-card {
+            background-color: var(--creme-card);
+            padding: 40px 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(38, 28, 20, 0.04);
+            border: 1px solid rgba(239, 236, 230, 0.7);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .setor-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 5px;
+            background-color: var(--marrom-medio);
+            transition: background-color 0.3s ease;
+        }
+
+        .setor-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(38, 28, 20, 0.09);
+            border-color: rgba(212, 155, 0, 0.3);
+        }
+
+        .setor-card:hover::before { background-color: var(--mostarda); }
+
+        .setor-card h3 {
+            color: var(--marrom-profundo);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .setor-card p { color: #5C4A3C; font-size: 15px; }
+
+        /* PAINEL DE FÉ MONUMENTAL */
+        .painel-fe {
+            background: linear-gradient(rgba(22, 14, 8, 0.85), rgba(22, 14, 8, 0.9)), url('banner1.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            text-align: center;
+            padding: 110px 25px;
+            color: #ffffff;
+            border-top: 4px solid var(--mostarda);
+            border-bottom: 4px solid var(--mostarda);
+        }
+
+        .frase-premium {
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-size: 38px;
+            color: #FFF;
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.5;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+            position: relative;
+        }
+
+        .frase-premium::before, .frase-premium::after {
+            content: '"';
+            font-size: 80px;
+            color: var(--mostarda);
+            position: absolute;
+            line-height: 1;
+            opacity: 0.7;
+        }
+        .frase-premium::before { left: -40px; top: -30px; }
+        .frase-premium::after { right: -40px; bottom: -70px; }
+
+        .autor-frase {
+            margin-top: 20px;
+            display: block;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--mostarda);
+            font-weight: 700;
+        }
+
+        /* SEÇÃO DO INSTAGRAM COM AS FOTOS DOS POSTS CORRETAS */
+        .instagram-section {
+            background-color: #ffffff;
+            border-top: 1px solid #EFECE6;
+            border-bottom: 1px solid #EFECE6;
+            padding: 80px 0;
+        }
+
+        .insta-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .insta-profile-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(45deg, #F09433, #E1306C, #BC1888);
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            box-shadow: 0 5px 15px rgba(225, 48, 108, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .insta-profile-tag:hover {
+            transform: scale(1.05);
+        }
+
+        .insta-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        .insta-item {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            background-size: cover;
+            background-position: center;
+            cursor: pointer;
+        }
+
+        .insta-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(221, 42, 123, 0.85);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            font-weight: bold;
+            font-size: 15px;
+            gap: 8px;
+        }
+
+        .insta-item:hover .insta-overlay {
+            opacity: 1;
+        }
+
+        /* Painel Sobre Nós */
+        .painel-sobre {
+            background: linear-gradient(135deg, var(--marrom-medio), var(--marrom-profundo));
+            color: #FDFBF7;
+            padding: 60px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 50px;
+            box-shadow: 0 15px 40px rgba(22, 14, 8, 0.15);
+        }
+
+        .conteudo-sobre { flex: 1; min-width: 320px; }
+        .conteudo-sobre h2 { color: var(--mostarda); font-size: 30px; margin-bottom: 20px; }
+        .conteudo-sobre p { font-size: 16px; color: #D9C8B7; line-height: 1.8; }
+
+        .bloco-horarios { border-left: 4px solid var(--mostarda); padding-left: 35px; min-width: 280px; }
+        .bloco-horarios h3 { color: var(--mostarda); font-size: 18px; margin-bottom: 15px; text-transform: uppercase; }
+        .bloco-horarios p { font-size: 16px; margin-bottom: 8px; color: #F5EBE0; }
+
+        /* Rodapé */
+        footer {
+            background-color: var(--marrom-profundo);
+            color: #9C8A7B;
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 14px;
+            border-top: 4px solid var(--mostarda);
+        }
+        footer span { color: var(--mostarda); font-weight: 700; }
+        .contato-links { margin-top: 20px; }
+        .contato-links p { margin-bottom: 10px; color: #C2B0A1; }
+        .contato-links a { color: var(--mostarda); text-decoration: none; font-weight: 700; }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 20px; padding: 20px; }
+            header nav { gap: 15px; flex-wrap: wrap; justify-content: center; }
+            .carousel-container { height: 220px; }
+            .arrow-left { left: 10px; }
+            .arrow-right { right: 10px; }
+            .insta-grid { grid-template-columns: repeat(2, 1fr); }
+            .frase-premium { font-size: 24px; }
+            .frase-premium::before, .frase-premium::after { display: none; }
+            .painel-sobre { padding: 40px 25px; }
+            .bloco-horarios { border-left: none; border-top: 4px solid var(--mostarda); padding-left: 0; padding-top: 25px; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-brand">
+            <img class="header-logo" src="logo.jpg" alt="Logo Empório da Vila">
+            <div class="header-title">Empório da Vila</div>
+        </div>
+        <nav>
+            <a href="#setores">Nossas Delícias</a>
+            <a href="#fe">Mensagem</a>
+            <a href="#instagram">Instagram</a>
+            <a href="#sobre">Sobre Nós</a>
+            <a href="#contato">Contato</a>
+            <a href="https://www.instagram.com/emporiodavila019?igsh=c2JxbXVsZWdkMWxw" target="_blank" class="nav-instagram"><i class="fab fa-instagram"></i> @emporiodavila019</a>
+        </nav>
+    </header>
+
+    <section class="carousel-container">
+        <a href="https://wa.me/5519978001414?text=Ol%C3%A1%2C%20gostaria%20de%20fazer%20um%20pedido%20!" target="_blank" class="carousel-link">
+            <div class="carousel-slide active" style="background-image: url('banner1.jpg');"></div>
+            <div class="carousel-slide" style="background-image: url('banner2.jpg');"></div>
+            <div class="carousel-slide" style="background-image: url('banner3.jpg');"></div>
+        </a>
+
+        <button class="carousel-arrow arrow-left" onclick="changeSlide(-1)">&#10094;</button>
+        <button class="carousel-arrow arrow-right" onclick="changeSlide(1)">&#10095;</button>
+
+        <div class="carousel-dots">
+            <span class="dot active" onclick="currentSlide(0)"></span>
+            <span class="dot" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+        </div>
+    </section>
+
+    <section id="setores" class="container">
+        <h2 class="section-title">Nossos Setores</h2>
+        <div class="setores-grid">
+            <div class="setor-card">
+                <h3>Pães Artesanais</h3>
+                <p>Pão francês quentinho a toda hora, pães de fermentação natural e recheados feitos diariamente.</p>
+            </div>
+            <div class="setor-card">
+                <h3>Confeitaria</h3>
+                <p>Bolos caseiros, tortas doces, carolinas e doces finos perfeitos para adoçar o seu dia.</p>
+            </div>
+            <div class="setor-card">
+                <h3>Cafeteria</h3>
+                <p>Cafés expressos, cappuccinos e salgados perfeitos para o seu café da manhã ou da tarde.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="fe" class="painel-fe">
+        <div class="frase-premium">
+            Tudo posso naquele que me fortalece
+            <span class="autor-frase">Filipenses 4:13</span>
+        </div>
+    </section>
+
+    <section id="instagram" class="instagram-section">
+        <div class="insta-header">
+            <h2 class="section-title">Siga-nos no Instagram</h2>
+            <p style="margin-bottom: 20px; color: #666;">Clique nos cards abaixo para acompanhar as nossas novidades direto na rede social!</p>
+            <a href="https://www.instagram.com/emporiodavila019?igsh=c2JxbXVsZWdkMWxw" target="_blank" class="insta-profile-tag">
+                <i class="fab fa-instagram"></i> @emporiodavila019
+            </a>
+        </div>
+        
+        <div class="insta-grid">
+            <a href="https://www.instagram.com/emporiodavila019/p/DVR-kd8jnP5/" target="_blank" class="insta-item" style="background-image: url('post1.jpg');">
+                <div class="insta-overlay"><i class="fab fa-instagram fa-lg"></i> Ver Publicação</div>
+            </a>
+            <a href="https://www.instagram.com/emporiodavila019/p/DUqwF0pjlup/" target="_blank" class="insta-item" style="background-image: url('post2.jpg');">
+                <div class="insta-overlay"><i class="fab fa-instagram fa-lg"></i> Ver Publicação</div>
+            </a>
+            <a href="https://www.instagram.com/emporiodavila019/p/DTd3dFgDvB5/" target="_blank" class="insta-item" style="background-image: url('post3.jpg');">
+                <div class="insta-overlay"><i class="fab fa-instagram fa-lg"></i> Ver Publicação</div>
+            </a>
+            <a href="https://www.instagram.com/emporiodavila019/reel/DPQ09mPjqz5/" target="_blank" class="insta-item" style="background-image: url('post4.jpg');">
+                <div class="insta-overlay"><i class="fas fa-play-circle fa-lg"></i> Assistir Reel</div>
+            </a>
+        </div>
+    </section>
+
+    <section id="sobre" class="container">
+        <div class="painel-sobre">
+            <div class="conteudo-sobre">
+                <h2>Sobre o Empório</h2>
+                <p>O Empório da Vila foi pensado para quem valoriza o verdadeiro sabor da panificação artesanal combinado com a facilidade de um mercado de bairro. Nosso compromisso é servir a nossa comunidade sempre com produtos frescos e uma recepção calorosa.</p>
+            </div>
+            <div class="bloco-horarios">
+                <h3>Funcionamento</h3>
+                <p><strong>Segunda a Sábado:</strong> 06h às 21h</p>
+                <p><strong>Domingos e Feriados:</strong> 07h às 13h</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contato">
+        <p>&copy; 2026 <span>Empório da Vila</span>. Todos os direitos reservados.</p>
+        <div class="contato-links">
+            <p>Endereço: Rua Moçambique, 127 - Vila Vitória - Campinas / SP</p>
+            <p>WhatsApp: <a href="https://wa.me/5519978001414" target="_blank">(19) 97800-1414</a></p>
+        </div>
+    </footer>
+
+    <script {__security_override__}="unsafe-inline">
+        let slideIndex = 0;
+        let slideTimer;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.dot');
+
+        function showSlides(n) {
+            if (n >= slides.length) { slideIndex = 0; }
+            if (n < 0) { slideIndex = slides.length - 1; }
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            slides[slideIndex].classList.add('active');
+            dots[slideIndex].classList.add('active');
+        }
+
+        function changeSlide(n) {
+            clearInterval(slideTimer);
+            slideIndex += n;
+            showSlides(slideIndex);
+            startTimer();
+        }
+
+        function currentSlide(n) {
+            clearInterval(slideTimer);
+            slideIndex = n;
+            showSlides(slideIndex);
+            startTimer();
+        }
+
+        function startTimer() {
+            slideTimer = setInterval(() => {
+                slideIndex++;
+                showSlides(slideIndex);
+            }, 5000);
+        }
+
+        startTimer();
+    </script>
+
+</body>
+</html>
